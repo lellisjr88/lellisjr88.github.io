@@ -80,7 +80,7 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 <main class="in">
   <div class="duas" id="materias">
     <article class="mat">
-      <div class="cena m"><div class="barra" id="barra" role="group" aria-label="Escolha quantas partes de 25% marcar"></div><div class="conta" id="cm" aria-live="polite"></div><span>Toque nas partes da barra.</span></div>
+      <div class="cena m"><div class="barra" id="barra" role="group" aria-label="Escolha a porcentagem de 80"></div><div class="conta" id="cm" aria-live="polite"></div><span>A barra inteira vale 80. Toque em uma porcentagem.</span></div>
       <div class="corpo"><h2>Matemática</h2><p>Do básico às raízes. As contas são geradas na hora, então nunca acabam.</p><p class="prog" id="pm" hidden></p><ol id="lm"></ol><a class="go" href="https://lellisjr88.github.io/tabuada/">Abrir Matemática</a></div>
     </article>
     <article class="mat">
@@ -116,7 +116,7 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 
   let q = 1; const bits = [1, 0, 1, 1];
   const barra = () => { [...$('barra').children].forEach((b, i) => { b.classList.toggle('on', i < q); b.setAttribute('aria-pressed', i < q); }); $('cm').textContent = `${q * 25}% de 80 = ${q * 20}`; };
-  $('barra').innerHTML = '<button type="button">20</button>'.repeat(4);
+  $('barra').innerHTML = [25, 50, 75, 100].map(p => `<button type="button">${p}%</button>`).join('');
   [...$('barra').children].forEach((b, i) => b.onclick = () => { q = i + 1; barra(); }); barra();
   $('bits').innerHTML = bits.map((_, i) => `<button type="button"><span style="font-size:inherit;font-weight:inherit"></span><small>vale ${8 >> i}</small></button>`).join('');
   const bin = () => { [...$('bits').children].forEach((b, i) => { b.classList.toggle('on', !!bits[i]); b.setAttribute('aria-pressed', !!bits[i]); b.firstChild.textContent = bits[i]; });
