@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELNY Educação</title>
+<meta name="claude:search" content="Página inicial da ELNY Educação, plataforma gratuita de estudo em português. A pessoa escolhe entre Matemática e Informática, vê os módulos de cada matéria, abre um assunto ou segue uma sugestão de por onde começar. Visual claro em branco, azul e ciano, com dois painéis grandes e exemplos interativos de porcentagem e de número binário.">
+<meta name="description" content="Matemática e informática grátis, passo a passo: explicações curtas, exercícios corrigidos na hora e nenhum cadastro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0b1020);--sup:light-dark(#fff,#131a2e);--line:light-dark(#e2e8f0,#28324c);
+  --ink:light-dark(#0b1020,#eaf0fb);--soft:light-dark(#475569,#aab6cd);--topo:light-dark(#0b1020,#060a16);
+  --acc:light-dark(#2563eb,#8ab0ff);--onacc:light-dark(#fff,#0b1020);--claro:light-dark(#e8f1ff,#1a2745);--escuro:light-dark(#0b1020,#060a16);
+  --t:Manrope,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3,.conta,.logo{font-family:var(--t)}h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--acc)}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
+nav{display:flex;align-items:center;gap:4px 26px;padding-block:14px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--acc)}
+.logo{gap:11px;font-size:20px!important;font-weight:800!important;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;font-style:normal;display:grid;place-content:center}
+.barra-topo{border-bottom:1px solid var(--line)}
+.abre{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-block:clamp(32px,5vw,60px) clamp(28px,4vw,44px)}
+.abre h1{font-size:clamp(34px,5.2vw,54px)}
+.abre p{font-size:18px;color:var(--soft)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mat{background:var(--sup);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.cena{height:216px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cena.m{background:var(--claro)}.cena.i{background:var(--escuro);color:#fff}
+.barra{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.barra button{height:58px;border:0;border-radius:8px;background:light-dark(#bcd3fb,#34466f);color:var(--ink);font-weight:800}
+.barra button.on{background:var(--acc);color:var(--onacc)}
+.bits{display:flex;gap:8px}
+.bits button{flex:1;height:72px;border:0;border-radius:10px;background:#25304d;color:#fff;font-size:30px;font-weight:800;line-height:1;display:grid;place-content:center;gap:5px}
+.bits button.on{background:#22c3e0;color:#0b1020}
+.bits small{font-size:14px;font-weight:700}
+.conta{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.15}
+.cena span{font-size:15px;font-weight:600}
+.corpo{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.corpo h2{font-size:28px}.corpo>p{color:var(--soft);margin-top:6px}
+.prog{font-weight:700;color:var(--ink)!important}
+.corpo ol{margin:14px 0 20px;border-top:1px solid var(--line)}
+.corpo li a{display:flex;gap:12px;align-items:center;min-height:50px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.corpo li a:hover{color:var(--acc)}
+.corpo li b{color:var(--acc);width:1.1em}
+.corpo li small{margin-left:auto;flex:none;color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
+.go{margin-top:auto;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:800;border-radius:99px;min-height:50px;padding:8px 20px;display:flex;align-items:center;justify-content:center;text-align:center}
+.prox{margin-top:18px;color:var(--soft)}
+section{padding-top:clamp(44px,6vw,72px)}
+section h2{font-size:clamp(26px,3.6vw,34px)}
+section .sub{color:var(--soft);margin-top:8px;max-width:40em}
+.tri{margin-top:20px;border-top:1px solid var(--line)}
+.tri li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.tri h3{font-size:20px}
+.passos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft)}
+.passos a{background:var(--sup);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:16px}
+.passos a:hover{border-color:var(--acc)}
+footer{margin-top:clamp(48px,7vw,80px);background:var(--topo);color:#fff;padding-block:44px}
+footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:#fff}
+@media(max-width:640px){.abre,.duas,.tri li{grid-template-columns:minmax(0,1fr)}.cena{height:196px;padding-inline:18px}.corpo{padding-inline:18px}nav{column-gap:20px}nav .logo{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="barra-topo"><nav class="in" aria-label="Principal"><a class="logo" href="#inicio"><i aria-hidden="true">E</i>ELNY Educação</a><a href="#materias">Matérias</a><a href="#comecar">Por onde começar</a><a href="#sobre">Sobre</a></nav></div>
+<div class="in abre" id="inicio">
+  <h1>Conhecimento abre portas. E também pode ser grátis.</h1>
+  <p>Aprenda matemática e informática passo a passo, com explicações curtas e exercícios corrigidos na hora. Sem cadastro.</p>
+</div>
+
+<main class="in">
+  <div class="duas" id="materias">
+    <article class="mat">
+      <div class="cena m"><div class="barra" id="barra" role="group" aria-label="Escolha quantas partes de 25% marcar"></div><div class="conta" id="cm" aria-live="polite"></div><span>Toque nas partes da barra.</span></div>
+      <div class="corpo"><h2>Matemática</h2><p>Do básico às raízes. As contas são geradas na hora, então nunca acabam.</p><p class="prog" id="pm" hidden></p><ol id="lm"></ol><a class="go" href="https://lellisjr88.github.io/tabuada/">Abrir Matemática</a></div>
+    </article>
+    <article class="mat">
+      <div class="cena i"><div class="bits" id="bits" role="group" aria-label="Ligue e desligue os bits"></div><div class="conta" id="ci" aria-live="polite"></div><span>Toque nos bits para ligar e desligar.</span></div>
+      <div class="corpo"><h2>Informática</h2><p>Do que é um bit até cuidar do Windows. Com simuladores e questões comentadas.</p><p class="prog" id="pi" hidden></p><ol id="li"></ol><a class="go" href="https://lellisjr88.github.io/informatica/">Abrir Informática</a></div>
+    </article>
+  </div>
+  <p class="prox">Próximas matérias: Português e Raciocínio Lógico.</p>
+
+  <section id="comecar"><h2>Por onde começar</h2><p class="sub">São só sugestões de ordem. Se já sabe o que quer, vá direto ao assunto.</p><ul class="tri" id="tri"></ul></section>
+</main>
+
+<footer id="sobre"><div class="in"><h2>Sobre a ELNY Educação</h2>
+  <p>A ELNY Educação é um projeto pessoal: o que eu estudo, transformo em aula e em exercício, para que outras pessoas também possam aprender.</p>
+  <p>As explicações são escritas para o site. Seu progresso fica salvo só no seu aparelho. O código está aberto no <a href="https://github.com/lellisjr88">GitHub</a>.</p>
+</div></footer>
+
+<script>
+{
+  const $ = i => document.getElementById(i), M = 'https://lellisjr88.github.io/tabuada/', I = 'https://lellisjr88.github.io/informatica/';
+  const mat = [['Operações básicas', 'modulo1.html#aprender/adicao', 7], ['Divisibilidade e frações', 'modulo2.html#aprender/divisibilidade', 9], ['Proporção e porcentagem', 'modulo3.html#aprender/razao', 9], ['Potências e raízes', 'modulo4.html#aprender/potencias', 9]].map(x => [x[0], M + x[1], x[2]]);
+  const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16]].map(x => [x[0], I + x[1], x[2]]);
+  const lista = l => l.map(([n, u, q], i) => `<li><a href="${u}"><b>${i + 1}</b>${n}<small>${q} assuntos</small></a></li>`).join('');
+  $('lm').innerHTML = lista(mat); $('li').innerHTML = lista(inf);
+
+  const tab = ['Treino de tabuada', M + 'modulo1.html#praticar/tabuada'];
+  $('tri').innerHTML = [
+    ['Quero recomeçar do zero', [tab, mat[0], mat[1], inf[0]]],
+    ['Estudo para a escola ou o ENEM', [mat[1], mat[2], mat[3]]],
+    ['Quero entender o computador', [inf[0], inf[1], inf[2]]],
+    ['Estudo para concursos', [mat[2], inf[0], inf[1], inf[2]]]
+  ].map(([t, p]) => `<li><h3>${t}</h3><div class="passos">${p.map(x => `<a href="${x[1]}">${x[0]}</a>`).join('<span aria-hidden="true">→</span>')}</div></li>`).join('');
+
+  let q = 1; const bits = [1, 0, 1, 1];
+  const barra = () => { [...$('barra').children].forEach((b, i) => { b.classList.toggle('on', i < q); b.setAttribute('aria-pressed', i < q); }); $('cm').textContent = `${q * 25}% de 80 = ${q * 20}`; };
+  $('barra').innerHTML = '<button type="button">20</button>'.repeat(4);
+  [...$('barra').children].forEach((b, i) => b.onclick = () => { q = i + 1; barra(); }); barra();
+  $('bits').innerHTML = bits.map((_, i) => `<button type="button"><span style="font-size:inherit;font-weight:inherit"></span><small>vale ${8 >> i}</small></button>`).join('');
+  const bin = () => { [...$('bits').children].forEach((b, i) => { b.classList.toggle('on', !!bits[i]); b.setAttribute('aria-pressed', !!bits[i]); b.firstChild.textContent = bits[i]; });
+    const v = bits.map((b, i) => b * (8 >> i)).filter(Boolean), s = v.reduce((a, b) => a + b, 0); $('ci').textContent = v.length > 1 ? `${v.join(' + ')} = ${s}` : `${bits.join('')} em binário = ${s}`; };
+  [...$('bits').children].forEach((b, i) => b.onclick = () => { bits[i] ^= 1; bin(); }); bin();
+
+  /* Progresso: os dois apps gravam no mesmo endereço, então a capa consegue ler */
+  const le = k => { try { return Object.values(JSON.parse(localStorage.getItem(k)) || {}); } catch (e) { return []; } };
+  const mostra = (el, a, t) => { if (t) { $(el).hidden = false; $(el).textContent = `Você já fez ${t} questões, com ${Math.round(a / t * 100)}% de acerto.`; } };
+  const pm = le('mat-progresso'), pi = le('ti-progresso'), soma = (l, f) => l.reduce((s, x) => s + f(x), 0);
+  mostra('pm', soma(pm, x => x.a || 0), soma(pm, x => x.t || 0));
+  mostra('pi', soma(pi, x => x.a || 0), soma(pi, x => (x.a || 0) + (x.e || 0) + (x.ns || 0)));
+
+  /* Fora do site publicado (no esboço), abre os apps em outra aba */
+  if (!location.hostname.endsWith('github.io')) document.querySelectorAll('a[href^=http]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+}
+</script>
+</body>
+</html>
