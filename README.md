@@ -1,6 +1,6 @@
 # ELNY Educação
 
-Conhecimento abre portas. E também pode ser grátis.
+Conhecimento abre portas. E o melhor: pode ser gratuito
 
 Página inicial da ELNY Educação, que reúne os apps gratuitos de estudo:
 
