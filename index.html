@@ -81,11 +81,11 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
   <div class="duas" id="materias">
     <article class="mat">
       <div class="cena m"><span>Toque e veja a porcentagem de 80:</span><div class="barra" id="barra" role="group" aria-label="Escolha a porcentagem de 80"></div><div class="conta" id="cm" aria-live="polite"></div></div>
-      <div class="corpo"><h2>Matemática</h2><p>Do básico às raízes. As contas são geradas na hora, então nunca acabam.</p><p class="prog" id="pm" hidden></p><ol id="lm"></ol><a class="go" href="https://lellisjr88.github.io/tabuada/">Abrir Matemática</a></div>
+      <div class="corpo"><h2>Matemática</h2><p>Do básico à álgebra. As contas são geradas na hora, então nunca acabam.</p><p class="prog" id="pm" hidden></p><ol id="lm"></ol><a class="go" href="https://lellisjr88.github.io/tabuada/">Abrir Matemática</a></div>
     </article>
     <article class="mat">
       <div class="cena i"><span>Toque e veja o que o atalho faz:</span><div class="teclas" id="teclas" role="group" aria-label="Escolha um atalho do teclado"></div><div class="conta" id="ci" aria-live="polite"></div><span id="cb" aria-live="polite"></span></div>
-      <div class="corpo"><h2>Informática</h2><p>Do que é um bit até cuidar do Windows. Com simuladores e questões comentadas.</p><p class="prog" id="pi" hidden></p><ol id="li"></ol><a class="go" href="https://lellisjr88.github.io/informatica/">Abrir Informática</a></div>
+      <div class="corpo"><h2>Informática</h2><p>Do que é um bit até como as redes funcionam. Com simuladores e questões comentadas.</p><p class="prog" id="pi" hidden></p><ol id="li"></ol><a class="go" href="https://lellisjr88.github.io/informatica/">Abrir Informática</a></div>
     </article>
   </div>
   <p class="prox">Próximas matérias: Português e Raciocínio Lógico.</p>
@@ -101,8 +101,8 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 <script>
 {
   const $ = i => document.getElementById(i), M = 'https://lellisjr88.github.io/tabuada/', I = 'https://lellisjr88.github.io/informatica/';
-  const mat = [['Operações básicas', 'modulo1.html#aprender/adicao', 7], ['Divisibilidade e frações', 'modulo2.html#aprender/divisibilidade', 9], ['Proporção e porcentagem', 'modulo3.html#aprender/razao', 9], ['Potências e raízes', 'modulo4.html#aprender/potencias', 9]].map(x => [x[0], M + x[1], x[2]]);
-  const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16]].map(x => [x[0], I + x[1], x[2]]);
+  const mat = [['Operações básicas', 'modulo1.html#aprender/adicao', 7], ['Divisibilidade e frações', 'modulo2.html#aprender/divisibilidade', 9], ['Proporção e porcentagem', 'modulo3.html#aprender/razao', 9], ['Potências e raízes', 'modulo4.html#aprender/potencias', 9], ['Álgebra', 'modulo5.html#aprender/valor', 8]].map(x => [x[0], M + x[1], x[2]]);
+  const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16], ['Redes: fundamentos', '#m4-aprender', 10], ['Protocolos, IPv4 e sub-redes', '#m5-aprender', 12]].map(x => [x[0], I + x[1], x[2]]);
   const lista = l => l.map(([n, u, q], i) => `<li><a href="${u}"><b>${i + 1}</b>${n}<small>${q} assuntos</small></a></li>`).join('');
   $('lm').innerHTML = lista(mat); $('li').innerHTML = lista(inf);
 
