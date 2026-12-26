@@ -121,7 +121,7 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 {
   const $ = i => document.getElementById(i), M = 'https://lellisjr88.github.io/tabuada/', I = 'https://lellisjr88.github.io/informatica/', P = 'https://lellisjr88.github.io/portugues/';
   const mat = [['Operações básicas', 'modulo1.html#aprender/adicao', 7], ['Divisibilidade e frações', 'modulo2.html#aprender/divisibilidade', 9], ['Proporção e porcentagem', 'modulo3.html#aprender/razao', 9], ['Potências e raízes', 'modulo4.html#aprender/potencias', 9], ['Álgebra', 'modulo5.html#aprender/valor', 8]].map(x => [x[0], M + x[1], x[2]]);
-  const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16], ['Redes: fundamentos', '#m4-aprender', 10], ['Protocolos, IPv4 e sub-redes', '#m5-aprender', 12]].map(x => [x[0], I + x[1], x[2]]);
+  const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16], ['Redes: fundamentos', '#m4-aprender', 13], ['Protocolos, IPv4 e sub-redes', '#m5-aprender', 12]].map(x => [x[0], I + x[1], x[2]]);
   const por = [['Fonologia', '#m1-aprender', 19]].map(x => [x[0], P + x[1], x[2]]);
   const lista = l => l.map(([n, u, q], i) => `<li><a href="${u}"><b>${i + 1}</b>${n}<small>${q} assuntos</small></a></li>`).join('');
   $('lm').innerHTML = lista(mat); $('li').innerHTML = lista(inf); $('lp').innerHTML = lista(por);
