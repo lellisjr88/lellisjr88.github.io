@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ELNY Educação</title>
-<meta name="claude:search" content="Página inicial da ELNY Educação, plataforma gratuita de estudo em português. A pessoa escolhe entre Matemática e Informática, vê os módulos de cada matéria, abre um assunto ou segue uma sugestão de por onde começar. Visual claro em branco, azul e ciano, com dois painéis grandes e exemplos interativos de porcentagem e de atalhos do teclado.">
-<meta name="description" content="Matemática e informática grátis, passo a passo: explicações curtas, exercícios corrigidos na hora e nenhum cadastro.">
+<meta name="claude:search" content="Página inicial da ELNY Educação, plataforma gratuita de estudo em português. A pessoa escolhe entre Matemática, Informática e Português, vê os módulos de cada matéria, abre um assunto ou segue uma sugestão de por onde começar. Visual claro em branco, azul e ciano, com três painéis e exemplos interativos de porcentagem, de atalhos do teclado e de acentuação.">
+<meta name="description" content="Matemática, informática e português grátis, passo a passo: explicações curtas, exercícios corrigidos na hora e nenhum cadastro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -32,13 +32,17 @@ nav a:hover{color:var(--acc)}
 .abre{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-block:clamp(32px,5vw,60px) clamp(28px,4vw,44px)}
 .abre h1{font-size:clamp(34px,5.2vw,54px)}
 .abre p{font-size:18px;color:var(--soft)}
-.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.duas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .mat{background:var(--sup);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .cena{height:216px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.cena.m{background:var(--claro)}.cena.i{background:var(--escuro);color:#fff;padding-block:12px;gap:8px}
+.cena.m,.cena.p{background:var(--claro)}.cena.i{background:var(--escuro);color:#fff;padding-block:12px;gap:8px}
 .barra{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
 .barra button{height:58px;border:0;border-radius:8px;background:light-dark(#bcd3fb,#34466f);color:var(--ink);font-weight:800}
 .barra button.on{background:var(--acc);color:var(--onacc)}
+.silabas{display:flex;gap:8px}
+.silabas button{flex:1 1 0;min-width:0;height:58px;padding:0 4px;border:0;border-radius:8px;background:light-dark(#bcd3fb,#34466f);color:var(--ink);font-size:19px;font-weight:800}
+.silabas button.on{background:var(--acc);color:var(--onacc)}
+.breve{color:var(--soft);font-size:15px;margin:-6px 0 20px!important}
 .teclas{display:flex;gap:8px}
 .teclas button{flex:1 1 0;min-width:0;padding:0;height:72px;border:0;border-radius:10px;background:#25304d;color:#fff;font-size:30px;font-weight:800;line-height:1;display:grid;place-content:center;gap:5px}
 .teclas button.on{background:#22c3e0;color:#0b1020}
@@ -66,6 +70,7 @@ section .sub{color:var(--soft);margin-top:8px;max-width:40em}
 .passos a:hover{border-color:var(--acc)}
 footer{margin-top:clamp(48px,7vw,80px);background:var(--topo);color:#fff;padding-block:44px}
 footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:#fff}
+@media(max-width:960px){.duas{grid-template-columns:repeat(2,minmax(0,1fr))}.duas .mat:last-child{grid-column:1/-1}}
 @media(max-width:640px){.abre,.duas,.tri li{grid-template-columns:minmax(0,1fr)}.cena{height:196px;padding-inline:18px}.corpo{padding-inline:18px}nav{column-gap:20px}nav .logo{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -74,7 +79,7 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 <div class="barra-topo"><nav class="in" aria-label="Principal"><a class="logo" href="#inicio"><i aria-hidden="true">E</i>ELNY Educação</a><a href="#materias">Matérias</a><a href="#comecar">Por onde começar</a><a href="#sobre">Sobre</a></nav></div>
 <div class="in abre" id="inicio">
   <h1>Conhecimento abre portas. E o melhor: pode ser gratuito</h1>
-  <p>Aprenda matemática e informática passo a passo, com explicações curtas e exercícios corrigidos na hora. Sem cadastro.</p>
+  <p>Aprenda matemática, informática e português passo a passo, com explicações curtas e exercícios corrigidos na hora. Sem cadastro.</p>
 </div>
 
 <main class="in">
@@ -87,8 +92,12 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
       <div class="cena i"><span>Toque e veja o que o atalho faz:</span><div class="teclas" id="teclas" role="group" aria-label="Escolha um atalho do teclado"></div><div class="conta" id="ci" aria-live="polite"></div><span id="cb" aria-live="polite"></span></div>
       <div class="corpo"><h2>Informática</h2><p>Do que é um bit até como as redes funcionam. Com simuladores e questões comentadas.</p><p class="prog" id="pi" hidden></p><ol id="li"></ol><a class="go" href="https://lellisjr88.github.io/informatica/">Abrir Informática</a></div>
     </article>
+    <article class="mat">
+      <div class="cena p"><span>Toque e veja o acento agir:</span><div class="silabas" id="silabas" role="group" aria-label="Escolha uma palavra"></div><div class="conta" id="cp" aria-live="polite"></div><span id="cpb" aria-live="polite"></span></div>
+      <div class="corpo"><h2>Português</h2><p>Dos sons e das sílabas à acentuação. Com exemplos do dia a dia e correção explicada.</p><p class="prog" id="pp" hidden></p><ol id="lp"></ol><p class="breve">Em breve: Morfologia, Sintaxe, Semântica e Estilística.</p><a class="go" href="https://lellisjr88.github.io/portugues/">Abrir Português</a></div>
+    </article>
   </div>
-  <p class="prox">Próximas matérias: Português e Raciocínio Lógico.</p>
+  <p class="prox">Próxima matéria: Raciocínio Lógico.</p>
 
   <section id="comecar"><h2>Por onde começar</h2><p class="sub">São só sugestões de ordem. Se já sabe o que quer, vá direto ao assunto.</p><ul class="tri" id="tri"></ul></section>
 </main>
@@ -100,11 +109,12 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
 
 <script>
 {
-  const $ = i => document.getElementById(i), M = 'https://lellisjr88.github.io/tabuada/', I = 'https://lellisjr88.github.io/informatica/';
+  const $ = i => document.getElementById(i), M = 'https://lellisjr88.github.io/tabuada/', I = 'https://lellisjr88.github.io/informatica/', P = 'https://lellisjr88.github.io/portugues/';
   const mat = [['Operações básicas', 'modulo1.html#aprender/adicao', 7], ['Divisibilidade e frações', 'modulo2.html#aprender/divisibilidade', 9], ['Proporção e porcentagem', 'modulo3.html#aprender/razao', 9], ['Potências e raízes', 'modulo4.html#aprender/potencias', 9], ['Álgebra', 'modulo5.html#aprender/valor', 8]].map(x => [x[0], M + x[1], x[2]]);
   const inf = [['Fundamentos da computação', '#m1-aprender', 8], ['Hardware', '#m2-aprender', 12], ['Energia e Windows', '#m3-aprender', 16], ['Redes: fundamentos', '#m4-aprender', 10], ['Protocolos, IPv4 e sub-redes', '#m5-aprender', 12]].map(x => [x[0], I + x[1], x[2]]);
+  const por = [['Fonologia', '#m1-aprender', 19]].map(x => [x[0], P + x[1], x[2]]);
   const lista = l => l.map(([n, u, q], i) => `<li><a href="${u}"><b>${i + 1}</b>${n}<small>${q} assuntos</small></a></li>`).join('');
-  $('lm').innerHTML = lista(mat); $('li').innerHTML = lista(inf);
+  $('lm').innerHTML = lista(mat); $('li').innerHTML = lista(inf); $('lp').innerHTML = lista(por);
 
   const tab = ['Treino de tabuada', M + 'modulo1.html#praticar/tabuada'];
   $('tri').innerHTML = [
@@ -123,12 +133,18 @@ footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:
   $('teclas').innerHTML = teclas.map(t => `<button type="button"><small>Ctrl +</small><span style="font-size:inherit;font-weight:inherit">${t[0]}</span></button>`).join('');
   [...$('teclas').children].forEach((b, i) => b.onclick = () => tecla(i)); tecla(0);
 
-  /* Progresso: os dois apps gravam no mesmo endereço, então a capa consegue ler */
+  const palavras = [['sabia', 'sa-BI-a', 'Do verbo saber: eu já sabia.'], ['sábia', 'SÁ-bia', 'Pessoa que sabe muito.'], ['sabiá', 'sa-bi-Á', 'O pássaro.']];
+  const palavra = k => { [...$('silabas').children].forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-pressed', i === k); }); $('cp').textContent = palavras[k][1]; $('cpb').textContent = palavras[k][2]; };
+  $('silabas').innerHTML = palavras.map(p => `<button type="button">${p[0]}</button>`).join('');
+  [...$('silabas').children].forEach((b, i) => b.onclick = () => palavra(i)); palavra(0);
+
+  /* Progresso: os apps gravam no mesmo endereço, então a capa consegue ler */
   const le = k => { try { return Object.values(JSON.parse(localStorage.getItem(k)) || {}); } catch (e) { return []; } };
   const mostra = (el, a, t) => { if (t) { $(el).hidden = false; $(el).textContent = `Você já fez ${t} questões, com ${Math.round(a / t * 100)}% de acerto.`; } };
-  const pm = le('mat-progresso'), pi = le('ti-progresso'), soma = (l, f) => l.reduce((s, x) => s + f(x), 0);
+  const pm = le('mat-progresso'), pi = le('ti-progresso'), pp = le('pt-progresso'), soma = (l, f) => l.reduce((s, x) => s + f(x), 0);
   mostra('pm', soma(pm, x => x.a || 0), soma(pm, x => x.t || 0));
   mostra('pi', soma(pi, x => x.a || 0), soma(pi, x => (x.a || 0) + (x.e || 0) + (x.ns || 0)));
+  mostra('pp', soma(pp, x => x.a || 0), soma(pp, x => (x.a || 0) + (x.e || 0) + (x.ns || 0)));
 
   /* Fora do site publicado (no esboço), abre os apps em outra aba */
   if (!location.hostname.endsWith('github.io')) document.querySelectorAll('a[href^=http]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
