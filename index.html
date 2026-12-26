@@ -10,44 +10,48 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#fff,#0b1020);--sup:light-dark(#fff,#131a2e);--line:light-dark(#e2e8f0,#28324c);
-  --ink:light-dark(#0b1020,#eaf0fb);--soft:light-dark(#475569,#aab6cd);--topo:light-dark(#0b1020,#060a16);
-  --acc:light-dark(#2563eb,#8ab0ff);--onacc:light-dark(#fff,#0b1020);--claro:light-dark(#e8f1ff,#1a2745);--escuro:light-dark(#0b1020,#060a16);
-  --t:Manrope,system-ui,sans-serif}
+  --bg:#fff;--sup:#fff;--line:#e2e8f0;
+  --ink:#0b1020;--soft:#475569;--topo:#0b1020;
+  --acc:#2563eb;--onacc:#fff;--claro:#e8f1ff;--escuro:#0b1020;
+  --t:Manrope,system-ui,sans-serif;
+  --tecla:#bcd3fb}
+/* modo escuro: por media query, porque light-dark() não existe em navegadores antigos (iPhone 6, por exemplo) */
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1020;--sup:#131a2e;--line:#28324c;--ink:#eaf0fb;--soft:#aab6cd;--topo:#060a16;--acc:#8ab0ff;--onacc:#0b1020;--claro:#1a2745;--escuro:#060a16;--tecla:#34466f}}
+:root[data-theme=dark]{--bg:#0b1020;--sup:#131a2e;--line:#28324c;--ink:#eaf0fb;--soft:#aab6cd;--topo:#060a16;--acc:#8ab0ff;--onacc:#0b1020;--claro:#1a2745;--escuro:#060a16;--tecla:#34466f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
 h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
 h1,h2,h3,.conta,.logo{font-family:var(--t)}h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 a{color:var(--acc)}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.in{max-width:1080px;margin:auto;padding-inline:max(16px,3vw)}
-nav{display:flex;align-items:center;gap:4px 26px;padding-block:14px;flex-wrap:wrap}
+.in{max-width:1080px;margin:auto;padding-left:16px;padding-right:16px;padding-left:max(16px,3vw);padding-right:max(16px,3vw)}
+nav{display:flex;align-items:center;gap:4px 26px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{color:var(--acc)}
 .logo{gap:11px;font-size:20px!important;font-weight:800!important;margin-right:auto}
 .logo i{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;font-style:normal;display:grid;place-content:center}
 .barra-topo{border-bottom:1px solid var(--line)}
-.abre{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-block:clamp(32px,5vw,60px) clamp(28px,4vw,44px)}
-.abre h1{font-size:clamp(34px,5.2vw,54px)}
+.abre{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-top:32px;padding-top:clamp(32px,5vw,60px);padding-bottom:28px;padding-bottom:clamp(28px,4vw,44px)}
+.abre h1{font-size:34px;font-size:clamp(34px,5.2vw,54px)}
 .abre p{font-size:18px;color:var(--soft)}
 .duas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .mat{background:var(--sup);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .cena{height:216px;padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.cena.m,.cena.p{background:var(--claro)}.cena.i{background:var(--escuro);color:#fff;padding-block:12px;gap:8px}
+.cena.m,.cena.p{background:var(--claro)}.cena.i{background:var(--escuro);color:#fff;padding-top:12px;padding-bottom:12px;gap:8px}
 .barra{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.barra button{height:58px;border:0;border-radius:8px;background:light-dark(#bcd3fb,#34466f);color:var(--ink);font-weight:800}
+.barra button{height:58px;border:0;border-radius:8px;background:var(--tecla);color:var(--ink);font-weight:800}
 .barra button.on{background:var(--acc);color:var(--onacc)}
 .silabas{display:flex;gap:8px}
-.silabas button{flex:1 1 0;min-width:0;height:58px;padding:0 4px;border:0;border-radius:8px;background:light-dark(#bcd3fb,#34466f);color:var(--ink);font-size:19px;font-weight:800}
+.silabas button{flex:1 1 0;min-width:0;height:58px;padding:0 4px;border:0;border-radius:8px;background:var(--tecla);color:var(--ink);font-size:19px;font-weight:800}
 .silabas button.on{background:var(--acc);color:var(--onacc)}
 .breve{color:var(--soft);font-size:15px;margin:-6px 0 20px!important}
 .teclas{display:flex;gap:8px}
 .teclas button{flex:1 1 0;min-width:0;padding:0;height:72px;border:0;border-radius:10px;background:#25304d;color:#fff;font-size:30px;font-weight:800;line-height:1;display:grid;place-content:center;gap:5px}
 .teclas button.on{background:#22c3e0;color:#0b1020}
-.teclas small{font-size:clamp(11px,3.2vw,14px);font-weight:700}
-.conta{font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.15}
+.teclas small{font-size:11px;font-size:clamp(11px,3.2vw,14px);font-weight:700}
+.conta{font-size:22px;font-size:clamp(22px,3vw,28px);font-weight:800;line-height:1.15}
 .cena span{font-size:15px;font-weight:600}
 .corpo{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .corpo h2{font-size:28px}.corpo>p{color:var(--soft);margin-top:6px}
@@ -59,8 +63,8 @@ nav a:hover{color:var(--acc)}
 .corpo li small{margin-left:auto;flex:none;color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
 .go{margin-top:auto;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:800;border-radius:99px;min-height:50px;padding:8px 20px;display:flex;align-items:center;justify-content:center;text-align:center}
 .prox{margin-top:18px;color:var(--soft)}
-section{padding-top:clamp(44px,6vw,72px)}
-section h2{font-size:clamp(26px,3.6vw,34px)}
+section{padding-top:44px;padding-top:clamp(44px,6vw,72px)}
+section h2{font-size:26px;font-size:clamp(26px,3.6vw,34px)}
 section .sub{color:var(--soft);margin-top:8px;max-width:40em}
 .tri{margin-top:20px;border-top:1px solid var(--line)}
 .tri li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:8px 28px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
@@ -68,12 +72,18 @@ section .sub{color:var(--soft);margin-top:8px;max-width:40em}
 .passos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--soft)}
 .passos a{background:var(--sup);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700;font-size:16px}
 .passos a:hover{border-color:var(--acc)}
-footer{margin-top:clamp(48px,7vw,80px);background:var(--topo);color:#fff;padding-block:44px}
+footer{margin-top:48px;margin-top:clamp(48px,7vw,80px);background:var(--topo);color:#fff;padding-top:44px;padding-bottom:44px}
 footer h2{font-size:28px}footer p{max-width:42em;margin-top:12px}footer a{color:#fff}
 @media(max-width:960px){.duas{grid-template-columns:repeat(2,minmax(0,1fr))}.duas .mat:last-child{grid-column:1/-1}}
-@media(max-width:640px){.abre,.duas,.tri li{grid-template-columns:minmax(0,1fr)}.cena{height:196px;padding-inline:18px}.corpo{padding-inline:18px}nav{column-gap:20px}nav .logo{width:100%}}
+@media(max-width:640px){.abre,.duas,.tri li{grid-template-columns:minmax(0,1fr)}.cena{height:196px;padding-left:18px;padding-right:18px}.corpo{padding-left:18px;padding-right:18px}nav{column-gap:20px}nav .logo{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Navegadores sem "gap" em flex (Safari até 14.0, Chrome até 83): a classe semgap entra pelo teste no <head> */
+.semgap nav a+a{margin-left:0}.semgap nav a{margin-right:22px}.semgap nav .logo{margin-right:auto}.semgap .logo i{margin-right:11px}
+.semgap .cena>*+*{margin-top:10px}.semgap .silabas>*+*,.semgap .teclas>*+*{margin-left:8px}
+.semgap .corpo li b{margin-right:12px}.semgap .corpo li small{padding-left:12px}.semgap .passos>*{margin:0 8px 8px 0}
 </style>
+<script>/* navegador antigo sem "gap" em flex? */(function(d){var r=d.documentElement,e=d.createElement('div');e.style.cssText='display:flex;flex-direction:column;row-gap:1px;position:absolute';e.appendChild(d.createElement('i'));e.appendChild(d.createElement('i'));r.appendChild(e);if(e.scrollHeight!==1)r.className+=' semgap';r.removeChild(e)})(document)</script>
 </head>
 <body>
 <div class="barra-topo"><nav class="in" aria-label="Principal"><a class="logo" href="#inicio"><i aria-hidden="true">E</i>ELNY Educação</a><a href="#materias">Matérias</a><a href="#comecar">Por onde começar</a><a href="#sobre">Sobre</a></nav></div>
