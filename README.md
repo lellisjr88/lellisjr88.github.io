@@ -4,8 +4,8 @@ Conhecimento abre portas. E o melhor: pode ser gratuito
 
 Página inicial da ELNY Educação, que reúne os apps gratuitos de estudo:
 
-- [ELNY Matemática](https://lellisjr88.github.io/tabuada/)
-- [ELNY Informática](https://lellisjr88.github.io/informatica/)
-- [ELNY Português](https://lellisjr88.github.io/portugues/)
+- [ELNY Matemática](https://elnyeducacao.com.br/tabuada/)
+- [ELNY Informática](https://elnyeducacao.com.br/informatica/)
+- [ELNY Português](https://elnyeducacao.com.br/portugues/)
 
-Site: https://lellisjr88.github.io/
+Site: https://elnyeducacao.com.br/
