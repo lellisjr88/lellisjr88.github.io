@@ -9,3 +9,7 @@ Página inicial da ELNY Educação, que reúne os apps gratuitos de estudo:
 - [ELNY Português](https://elnyeducacao.com.br/portugues/)
 
 Site: https://elnyeducacao.com.br/
+
+## Google
+- `robots.txt` aponta para o `sitemap.xml`, que junta o mapa da capa (`sitemap-portal.xml`) e o de cada matéria (`/matematica/sitemap.xml`, `/informatica/sitemap.xml` e `/portugues/sitemap.xml`).
+- Matéria nova: acrescentar uma linha no `sitemap.xml`. Página nova no portal: uma linha no `sitemap-portal.xml`.
