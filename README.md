@@ -13,3 +13,4 @@ Site: https://elnyeducacao.com.br/
 ## Google
 - `robots.txt` aponta para o `sitemap.xml`, que junta o mapa da capa (`sitemap-portal.xml`) e o de cada matéria (`/matematica/sitemap.xml`, `/informatica/sitemap.xml` e `/portugues/sitemap.xml`).
 - Matéria nova: acrescentar uma linha no `sitemap.xml`. Página nova no portal: uma linha no `sitemap-portal.xml`.
+- `google53b7f25f98b78f47.html`: comprova ao Google que o site é nosso (Search Console). **Não apagar.**
