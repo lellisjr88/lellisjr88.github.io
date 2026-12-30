@@ -14,3 +14,6 @@ Site: https://elnyeducacao.com.br/
 - `robots.txt` aponta para o `sitemap.xml`, que junta o mapa da capa (`sitemap-portal.xml`) e o de cada matéria (`/matematica/sitemap.xml`, `/informatica/sitemap.xml` e `/portugues/sitemap.xml`).
 - Matéria nova: acrescentar uma linha no `sitemap.xml`. Página nova no portal: uma linha no `sitemap-portal.xml`.
 - `google53b7f25f98b78f47.html`: comprova ao Google que o site é nosso (Search Console). **Não apagar.**
+
+## Contagem de acessos
+Cloudflare Web Analytics, com o trecho antes de `</body>` em todas as páginas (as de aula herdam do modelo, pelo gerador). Página nova: copiar o trecho. O serviço está descrito em `/privacidade/`: atualizar lá antes de trocar ou acrescentar outro.
